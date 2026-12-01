@@ -60,7 +60,13 @@ nav .links a{text-decoration:none;opacity:.88;padding:10px 0}nav .links a:hover{
 .hero .lead{font-size:19px}
 .hero .meta{font-size:15px;opacity:.85;margin:22px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.book{justify-self:center;width:min(420px,100%);perspective:1400px}
+.clip{position:relative;margin:0;width:200px;grid-column:2;grid-row:1;align-self:end;justify-self:start;z-index:2;transform:translate(-30px,40px)}
+.clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:2px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.45);background:#2a0a0b}
+.clip figcaption{white-space:nowrap;font-size:14px;opacity:.8;margin-top:10px;font-style:italic;font-family:"Playfair Display",serif;color:var(--gold)}
+.snd{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,5,5,.65);color:#fff4e0;display:grid;place-items:center;cursor:pointer}
+.snd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.clip{grid-column:auto;grid-row:auto;transform:none;width:min(320px,100%);justify-self:center;margin-top:-8px}.clip figcaption{text-align:center}}
+.book{grid-column:2;grid-row:1;justify-self:center;width:min(420px,100%);perspective:1400px}
 .book img{border-radius:3px 8px 8px 3px;box-shadow:-14px 22px 50px rgba(0,0,0,.5);transform:rotateY(-9deg);transition:transform .6s;animation:float 6s ease-in-out infinite}
 .book:hover img{transform:rotateY(0)}
 @keyframes float{50%{translate:0 -10px}}
@@ -116,6 +122,8 @@ footer{background:var(--red2);color:#e8d3c2;font-size:14px;padding:28px max(5vw,
 footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}footer .fl{display:flex;flex-direction:column}footer .dev a{color:var(--gold);text-decoration:none}footer .dev a:hover{text-decoration:underline}
 @media(max-width:760px){.hero .wrap,.author .wrap,.gift .wrap{grid-template-columns:minmax(0,1fr)}.book{order:-1;width:min(300px,80%)}.portrait{max-width:220px}.inside .pages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inside figure:nth-child(2){display:none}}
 @media(max-width:600px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:112px}nav{position:static}nav .wrap{flex-direction:column;align-items:stretch;gap:0;padding:6px 16px 0}nav .name{font-size:19px;text-align:center;margin:0}nav .links{flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:0 14px;font-size:14px;scrollbar-width:none}nav .links a{flex:none;padding:10px 0 12px}.hero svg.stars{opacity:.25}.cta .btn{flex:1 1 200px}}
+@media(min-width:761px) and (max-width:1100px){.clip{width:150px;transform:translate(-30px,30px)}}
+@media(max-width:760px){.hero .book{grid-column:auto;grid-row:auto}.hero .clip{grid-column:auto;grid-row:auto}}
 </style>
 </head>
 <body>
@@ -137,7 +145,13 @@ footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap
         <a class="btn ghost kindle" href="#buy" data-kindle>Kindle edition: coming soon</a>
       </div>
       <p class="meta">By Ana Maria Tomoiaga, creator, storyteller and believer in everyday magic</p>
+
     </div>
+    <figure class="clip">
+        <video id="clip" src="ana-video.mp4" poster="ana-video.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ana Maria reading 25 Days of Christmas Magic by her Christmas tree"></video>
+        <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndx" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" style="display:none"/></svg></button>
+        <figcaption>A moment with Ana and her book</figcaption>
+      </figure>
     <div class="book"><img src="cover.jpg" alt="Cover of 25 Days of Christmas Magic, a red and gold hardcover with a Christmas tree and gifts" width="720" height="950"></div>
   </div>
 </header>
@@ -271,6 +285,13 @@ footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap
     if(KINDLE_URL){a.href=KINDLE_URL;a.target='_blank';a.rel='noopener';a.textContent='Buy the Kindle edition'}
     else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())}
   });
+  const clip=document.getElementById('clip'),snd=document.getElementById('snd');
+  if(clip){
+    const p=clip.play();if(p&&p.catch)p.catch(()=>{});
+    snd.addEventListener('click',()=>{clip.muted=!clip.muted;if(!clip.muted)clip.play().catch(()=>{});
+      snd.setAttribute('aria-pressed',String(!clip.muted));snd.setAttribute('aria-label',clip.muted?'Turn sound on':'Turn sound off');
+      document.getElementById('sndx').style.display=clip.muted?'':'none';document.getElementById('sndw').style.display=clip.muted?'none':''});
+  }
   document.getElementById('f').addEventListener('submit',e=>{
     e.preventDefault();
     const em=document.getElementById('email').value.trim();
