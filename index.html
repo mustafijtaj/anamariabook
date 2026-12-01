@@ -103,7 +103,7 @@ nav .links a{text-decoration:none;opacity:.88;padding:10px 0}nav .links a:hover{
 .specs td:first-child{color:var(--muted);width:42%}
 .specs td:last-child{font-weight:500;white-space:nowrap}
 .author .wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,var(--red),var(--red2));display:grid;place-items:center;color:var(--gold);font:500 64px "Playfair Display",serif;box-shadow:0 14px 34px rgba(80,10,10,.25)}
+.portrait{width:100%;object-fit:cover;aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,var(--red),var(--red2));display:grid;place-items:center;color:var(--gold);font:500 64px "Playfair Display",serif;box-shadow:0 14px 34px rgba(80,10,10,.25)}
 .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--hi)}
 .note{font-size:14px;opacity:.75}
 .news{background:var(--red);color:#fbecd6;text-align:center}
@@ -208,7 +208,7 @@ footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap
 </div></section>
 
 <section class="band author" id="author"><div class="wrap">
-  <div class="portrait" aria-label="Author photo placeholder">AM</div>
+  <img class="portrait" src="author.jpg" alt="Ana Maria Tomoiaga, author of 25 Days of Christmas Magic" width="640" height="800" loading="lazy">
   <div>
     <h2>Meet Ana Maria Tomoiaga</h2>
     <p class="tag">Creator, storyteller and believer in everyday magic</p>
