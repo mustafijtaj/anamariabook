@@ -280,7 +280,7 @@ footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap
   const all=document.getElementById('openAll');let open=false;
   all.addEventListener('click',()=>{open=!open;doors.querySelectorAll('.door').forEach(d=>set(d,open));all.textContent=open?'Close all doors':'Open all doors'});
   /* KINDLE LINK: paste the Kindle Amazon link between the quotes when it is live */
-  const KINDLE_URL='';
+  const KINDLE_URL='https://www.amazon.com/dp/B0H41GLRM4';
   document.querySelectorAll('[data-kindle]').forEach(a=>{
     if(KINDLE_URL){a.href=KINDLE_URL;a.target='_blank';a.rel='noopener';a.textContent='Buy the Kindle edition'}
     else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())}
