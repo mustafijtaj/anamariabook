@@ -113,7 +113,7 @@ input{min-height:48px;width:min(340px,100%);border-radius:999px;border:1px solid
 input::placeholder{color:#f1d9c7}
 .thanks{margin-top:16px;color:var(--gold);min-height:1.6em}
 footer{background:var(--red2);color:#e8d3c2;font-size:14px;padding:28px max(5vw,16px)}
-footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}footer .fl{display:flex;flex-direction:column}footer .dev a{color:var(--gold);text-decoration:none}footer .dev a:hover{text-decoration:underline}
 @media(max-width:760px){.hero .wrap,.author .wrap,.gift .wrap{grid-template-columns:minmax(0,1fr)}.book{order:-1;width:min(300px,80%)}.portrait{max-width:220px}.inside .pages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inside figure:nth-child(2){display:none}}
 @media(max-width:600px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:112px}nav{position:static}nav .wrap{flex-direction:column;align-items:stretch;gap:0;padding:6px 16px 0}nav .name{font-size:19px;text-align:center;margin:0}nav .links{flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:0 14px;font-size:14px;scrollbar-width:none}nav .links a{flex:none;padding:10px 0 12px}.hero svg.stars{opacity:.25}.cta .btn{flex:1 1 200px}}
 </style>
@@ -224,8 +224,8 @@ footer a{display:inline-block;padding:12px 0}footer .wrap{display:flex;flex-wrap
 </div></section>
 
 <footer><div class="wrap">
-  <span>© 2026 Ana Maria Tomoiaga. All rights reserved.</span>
-  <span>Contact: <a href="mailto:hello@25daysofchristmasmagic.com">hello@25daysofchristmasmagic.com</a></span>
+  <div class="fl"><span>Contact: <a href="mailto:hello@25daysofchristmasmagic.com">hello@25daysofchristmasmagic.com</a></span><span>© 2026 Ana Maria Tomoiaga. All rights reserved.</span></div>
+  <span class="dev">Developed by <a href="https://www.fiverr.com/mustafijtaj" target="_blank" rel="noopener">Mustafijur Rahman</a></span>
 </div></footer>
 
 <script>
